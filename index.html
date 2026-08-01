@@ -1,0 +1,1145 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Townly — Find the perfect local business in minutes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    :root {
+      --bg: #ffffff;
+      --ink: #1a1a1a;
+      --ink-soft: #4b4b4b;
+      --border: #eceae6;
+      --panel: #f7f6f4;
+      --accent: #f2841f;
+      --accent-dark: #d96f0f;
+      --section-alt: #F9FAFB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; object-fit: cover; }
+
+    /* Placeholder image block */
+    .img-ph {
+      background: repeating-linear-gradient(135deg, var(--panel), var(--panel) 10px, #efece7 10px, #efece7 20px);
+      border: 1px dashed #d8d4cd;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      text-align: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    /* NAV */
+    nav {
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+    }
+    @media (min-width: 769px) {
+      .nav-inner { padding: 18px 24px; }
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.4px;
+    }
+    .logo-mark {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #ffb15c);
+      display: inline-block;
+    }
+    .nav-links {
+      display: none;
+      gap: 32px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    @media (min-width: 769px) {
+      .nav-right { gap: 16px; }
+    }
+    .nav-icon {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--panel);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      padding: 4px 14px 4px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .profile .img-ph {
+      width: 32px; height: 32px; border-radius: 50%; font-size: 8px; padding: 0;
+    }
+    .profile-text { font-size: 12px; line-height: 1.3; }
+    @media (max-width: 480px) {
+      .profile-text { display: none; }
+      .profile { padding: 4px; }
+    }
+    .profile-text .name { font-weight: 700; }
+    .profile-text .loc { color: var(--ink-soft); font-weight: 500; }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+    @media (min-width: 769px) {
+      section { padding: 96px 24px; }
+    }
+    .section-alt-bg {
+      background-color: var(--section-alt);
+      width: 100%;
+    }
+    .section-white-bg {
+      background-color: #ffffff;
+      width: 100%;
+    }
+    .inner-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 700; color: var(--accent);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    @media (min-width: 769px) {
+      .eyebrow { font-size: 14px; margin-bottom: 16px; }
+    }
+    .eyebrow::before {
+      content: ""; width: 8px; height: 2px; border-radius: 2px; background: var(--accent);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+      padding-top: 40px;
+      padding-bottom: 64px;
+    }
+    @media (min-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        padding-top: 80px;
+        padding-bottom: 96px;
+      }
+    }
+    .hero-text h1 {
+      font-size: 34px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin: 0 0 20px;
+    }
+    @media (min-width: 769px) {
+      .hero-text h1 { font-size: 54px; letter-spacing: -1.5px; margin-bottom: 24px; }
+    }
+    .hero-text h1 .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      margin: 0 4px;
+      vertical-align: middle;
+      color: var(--accent);
+      font-size: 16px;
+    }
+    @media (min-width: 769px) {
+      .hero-text h1 .icon-badge { width: 48px; height: 48px; font-size: 20px; }
+    }
+    .hero-text p {
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 500px;
+      margin: 0 0 32px;
+      font-weight: 500;
+    }
+    @media (min-width: 769px) {
+      .hero-text p { font-size: 17px; line-height: 1.7; margin-bottom: 40px; }
+    }
+    .search-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 520px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+    @media (min-width: 480px) {
+      .search-bar { flex-direction: row; align-items: center; }
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .search-bar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .search-bar button:hover { background: var(--accent-dark); }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    @media (min-width: 769px) {
+      .hero-stats { gap: 40px; margin-top: 48px; }
+    }
+    .hero-stats div { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+    @media (min-width: 769px) {
+      .hero-stats div { font-size: 24px; }
+    }
+    .hero-stats span { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 2px; text-transform: uppercase; }
+    
+    .hero-image img {
+      height: 320px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+      object-fit: cover;
+    }
+    @media (min-width: 769px) {
+      .hero-image img { height: 560px; border-radius: 24px; }
+    }
+
+    /* BRAND CAROUSEL */
+    .brand-section {
+      background-color: #fafafa;
+      border-top: 1px solid #eceae6;
+      padding: 32px 0;
+      overflow: hidden;
+    }
+    @media (min-width: 769px) {
+      .brand-section { padding: 40px 0; }
+    }
+    .brand-title {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #5c5c5c;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      padding: 0 20px;
+    }
+    @media (min-width: 769px) {
+      .brand-title { font-size: 11px; margin-bottom: 32px; }
+    }
+    .carousel-container {
+      width: 100%;
+      display: flex;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+    .carousel-track {
+      display: flex;
+      gap: 32px;
+      width: max-content;
+      animation: scroll 30s linear infinite;
+      align-items: center;
+    }
+    @media (min-width: 769px) {
+      .carousel-track { gap: 60px; }
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-50% - 15px)); }
+    }
+    @media (min-width: 769px) {
+      @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(calc(-50% - 30px)); }
+      }
+    }
+    .carousel-track img {
+      height: 20px;
+      width: auto;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+    @media (min-width: 769px) {
+      .carousel-track img { height: 32px; opacity: 1; }
+    }
+
+    /* SECTION LABEL ROW */
+    .section-label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 769px) {
+      .section-label {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 40px;
+      }
+    }
+    .section-label .see-all {
+      font-size: 14px; font-weight: 700; color: var(--accent);
+      cursor: pointer;
+      display: inline-block;
+    }
+    @media (min-width: 769px) {
+      .section-label .see-all { margin-bottom: 12px; }
+    }
+    h2.section-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+    @media (min-width: 769px) {
+      h2.section-title { font-size: 40px; letter-spacing: -1px; margin-bottom: 14px; }
+    }
+    p.section-sub {
+      color: var(--ink-soft);
+      font-size: 15px;
+      max-width: 600px;
+      margin: 0 0 32px;
+    }
+    @media (min-width: 769px) {
+      p.section-sub { font-size: 17px; margin-bottom: 48px; }
+    }
+
+    /* FEATURED CARDS */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 640px) {
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .card-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      }
+    }
+    .card .card-img-wrap {
+      width: 100%;
+      height: 200px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 769px) {
+      .card .card-img-wrap { height: 220px; }
+    }
+    .card .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+    }
+    .card-body { padding: 20px; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .card-name {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .verified { color: var(--accent); font-size: 14px; }
+    .card-handle { font-size: 13px; color: var(--ink-soft); margin-bottom: 4px; font-weight: 500; }
+    .rating { font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .rating span { color: var(--ink-soft); font-weight: 500; }
+    .category { font-size: 13px; color: var(--ink-soft); margin: 10px 0 16px; font-weight: 500; }
+    .social-row { display: flex; gap: 10px; margin-bottom: 20px; }
+    .social-row .dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--panel);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: var(--ink-soft); margin-bottom: 16px; font-weight: 500;
+    }
+    .price-row .amount { font-weight: 800; color: var(--ink); font-size: 15px; }
+    .card-actions { display: flex; gap: 10px; }
+    .icon-btn {
+      width: 42px; height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .icon-btn:hover { background: var(--panel); }
+    .cta-btn {
+      flex: 1;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-dark); }
+
+    /* HOW IT WORKS */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 640px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .steps-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    }
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+      padding-bottom: 8px;
+    }
+    .step-card img {
+      width: 100%; height: 160px; border-bottom: 1px solid var(--border);
+    }
+    .step-card-body { padding: 24px; }
+    .step-num {
+      font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;
+    }
+    @media (min-width: 769px) {
+      .step-num { font-size: 12px; margin-bottom: 10px; }
+    }
+    .step-card h3 { font-size: 18px; margin: 0 0 10px; font-weight: 800; }
+    .step-card p { font-size: 14px; color: var(--ink-soft); margin: 0; line-height: 1.7; font-weight: 500; }
+
+    /* CATEGORY GRID */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    }
+    .cat-tile {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fff;
+      transition: box-shadow 0.2s;
+      cursor: pointer;
+    }
+    @media (min-width: 769px) {
+      .cat-tile { padding: 24px; gap: 18px; }
+    }
+    .cat-tile:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .cat-tile .icon-wrap {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    @media (min-width: 769px) {
+      .cat-tile .icon-wrap { width: 52px; height: 52px; border-radius: 14px; }
+    }
+    .cat-tile h4 { font-size: 15px; margin: 0 0 4px; font-weight: 800; }
+    @media (min-width: 769px) {
+      .cat-tile h4 { font-size: 16px; }
+    }
+    .cat-tile span { font-size: 13px; color: var(--ink-soft); font-weight: 500; }
+
+    /* STATS / WHY */
+    .stats-section {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      align-items: stretch;
+      padding: 32px 20px;
+      background: var(--panel);
+      border-radius: 24px;
+    }
+    @media (min-width: 1024px) {
+      .stats-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 72px;
+        align-items: center;
+        padding: 64px;
+        border-radius: 32px;
+      }
+    }
+    .stats-section img { height: 280px; border-radius: 16px; width: 100%; object-fit: cover; }
+    @media (min-width: 769px) {
+      .stats-section img { height: 420px; border-radius: 20px; }
+    }
+    .stats-list { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+    @media (min-width: 769px) {
+      .stats-list { gap: 32px; }
+    }
+    .stat-block .num { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; color: var(--ink); }
+    @media (min-width: 769px) {
+      .stat-block .num { font-size: 36px; letter-spacing: -1px; }
+    }
+    .stat-block .label { font-size: 12px; color: var(--ink-soft); margin-top: 4px; font-weight: 600; line-height: 1.3; }
+    @media (min-width: 769px) {
+      .stat-block .label { font-size: 14px; }
+    }
+
+    /* TESTIMONIALS */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 640px) {
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .testi-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    }
+    .testi-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 769px) {
+      .testi-card { padding: 32px; }
+    }
+    .testi-card .quote-mark { font-size: 32px; color: var(--accent); line-height: 1; margin-bottom: 8px; display: block; font-family: Georgia, serif; opacity: 0.5; }
+    @media (min-width: 769px) {
+      .testi-card .quote-mark { font-size: 40px; margin-bottom: 12px; }
+    }
+    .testi-card p { font-size: 14px; color: var(--ink-soft); line-height: 1.7; margin: 0 0 20px; font-weight: 500; flex: 1; }
+    @media (min-width: 769px) {
+      .testi-card p { font-size: 15px; line-height: 1.8; margin-bottom: 24px; }
+    }
+    .testi-person { display: flex; align-items: center; gap: 12px; }
+    .testi-person .avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+    @media (min-width: 769px) {
+      .testi-person .avatar { width: 42px; height: 42px; font-size: 14px; }
+    }
+    .testi-person .pname { font-size: 14px; font-weight: 800; }
+    @media (min-width: 769px) {
+      .testi-person .pname { font-size: 15px; }
+    }
+    .testi-person .prole { font-size: 12px; color: var(--ink-soft); font-weight: 500; }
+
+    /* CTA BANNER */
+    .cta-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 24px;
+      padding: 40px 24px;
+    }
+    @media (min-width: 1024px) {
+      .cta-banner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 56px;
+        border-radius: 32px;
+        padding: 64px;
+      }
+    }
+    .cta-banner h2 { font-size: 26px; line-height: 1.25; margin: 0 0 16px; letter-spacing: -0.5px; font-weight: 800; }
+    @media (min-width: 769px) {
+      .cta-banner h2 { font-size: 36px; margin-bottom: 20px; letter-spacing: -1px; }
+    }
+    .cta-banner p { color: #d1d1d1; font-size: 15px; line-height: 1.6; margin: 0 0 24px; max-width: 440px; font-weight: 500; }
+    @media (min-width: 769px) {
+      .cta-banner p { font-size: 16px; line-height: 1.7; margin-bottom: 32px; }
+    }
+    .cta-banner .btn-row { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 480px) {
+      .cta-banner .btn-row { flex-direction: row; gap: 16px; }
+    }
+    .btn-white {
+      background: #fff; color: var(--ink); border: none; padding: 14px 28px;
+      border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; font-family: inherit;
+    }
+    .btn-outline {
+      background: transparent; color: #fff; border: 2px solid #4a4a4a; padding: 14px 28px;
+      border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; font-family: inherit;
+    }
+    .cta-banner img { height: 200px; border-radius: 16px; width: 100%; object-fit: cover; }
+    @media (min-width: 769px) {
+      .cta-banner img { height: 280px; border-radius: 20px; }
+    }
+
+    /* ABOUT */
+    .about {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    @media (min-width: 1024px) {
+      .about {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+    }
+    .about-images {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 769px) {
+      .about-images { gap: 16px; }
+    }
+    .about-images .tall { height: 320px; grid-row: span 2; border-radius: 16px; width: 100%; object-fit: cover; }
+    @media (min-width: 769px) {
+      .about-images .tall { height: 480px; border-radius: 24px; }
+    }
+    .about-images .short { height: 154px; border-radius: 16px; width: 100%; object-fit: cover; }
+    @media (min-width: 769px) {
+      .about-images .short { height: 232px; border-radius: 24px; }
+    }
+    .about-text h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.5px; margin: 0 0 16px; font-weight: 800; }
+    @media (min-width: 769px) {
+      .about-text h2 { font-size: 42px; letter-spacing: -1px; margin-bottom: 24px; }
+    }
+    .about-text p { color: var(--ink-soft); font-size: 16px; line-height: 1.7; margin: 0 0 28px; font-weight: 500; }
+    @media (min-width: 769px) {
+      .about-text p { font-size: 17px; line-height: 1.8; margin-bottom: 36px; }
+    }
+    .explore-btn {
+      background: var(--accent); color: #fff; border: none; padding: 16px 32px;
+      border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+      align-self: flex-start;
+    }
+    .explore-btn:hover { background: var(--accent-dark); }
+
+    /* NEWSLETTER */
+    .newsletter {
+      text-align: center;
+      padding: 80px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    @media (min-width: 769px) {
+      .newsletter { padding: 120px 24px; }
+    }
+    .newsletter h2 { font-size: 28px; margin: 0 0 12px; letter-spacing: -0.5px; font-weight: 800; }
+    @media (min-width: 769px) {
+      .newsletter h2 { font-size: 36px; margin-bottom: 16px; letter-spacing: -1px; }
+    }
+    .newsletter p { color: var(--ink-soft); font-size: 15px; margin: 0 0 28px; font-weight: 500; }
+    @media (min-width: 769px) {
+      .newsletter p { font-size: 16px; margin-bottom: 32px; }
+    }
+    .newsletter .search-bar { margin: 0 auto; max-width: 460px; box-shadow: none; border-color: var(--border); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 20px 32px;
+      background: #fff;
+    }
+    @media (min-width: 769px) {
+      footer { padding: 80px 48px 40px; }
+    }
+    .footer-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    @media (min-width: 640px) {
+      .footer-grid { grid-template-columns: 1.5fr 1fr; }
+    }
+    @media (min-width: 1024px) {
+      .footer-grid { grid-template-columns: 1.8fr 1fr 1fr 1fr; }
+    }
+    .footer-grid h5 { font-size: 13px; margin: 0 0 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+    @media (min-width: 769px) {
+      .footer-grid h5 { font-size: 14px; margin-bottom: 20px; }
+    }
+    .footer-grid a { display: block; font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; font-weight: 500; transition: color 0.2s; }
+    .footer-grid a:hover { color: var(--accent); }
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 48px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-weight: 500;
+    }
+    @media (min-width: 640px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        margin-top: 64px;
+        font-size: 13px;
+      }
+    }
+  </style>
+<script type="text/javascript" nonce="" src="https://contribution.usercontent.google.com/7_bss1rbDPo1O1GM8HEzOUg6odoQ-jBTlFAQ1QWpr4VD9zLQuJlICuq3Fy0CiaO0DYzBi1vwTbaM13Bm-8d-LWg2GcIk7KqdoXEelqyCi6Fkm7xCR9tLmXw16A7--g8UyYDXv_AUQdJLdEf0F-9dyJQSdnbnLyO4Ax2NkPSMMaP8zSujrSwJ__F0m6C7XYm63NL4eNDaWrsIWH1J6fc1aRhDr8hPX_wOp0km1VTGHnYqxsvCMfWfKm0_DgbOwaSB8toImDVKutZFClrXUpW1KsciRtnnUBns1hbzx76T7dAf5JTxlOpEQ4iIkqk3tFzB65jzNK6Y19ueGW2AtHB7fMaijKwdMxKvi9tWwa_GiRiaAUJeVpulIHDAxdlpi-hkLoA2O2L4-zeNxMn1nNSQVA4I1-Vt6i_Cc6CcFJUggJLGX5vrUmaLy2x16PfI5wFXYwVJxbqaOTGeCN7oLgkIjJwVlCWxr8z9U7wMwZCATnDqK9UnNkyRWtNgQKMExRx_qVS_gDejnoHK0PNxdne89rzO4wWO8z_McZqCmDqLkiNRlvWxhdt6XgXNh_E2_7t6YIrs4f7lcop3oGLsBQe27jNgBg7N416Afi2f5LjCtuIX3s14SgJXqemw18kboioJTznpPC5aKsGipadbqks76huqUNp8kFKx6MtMLrDV3W-z3g09xHPoGzUyQl1IXr5aEqiCaQXkIqmXqRs7R-_EkB3gtv3aA4ijFlNKw4UQcnkj2EgqjSm-6A8HsnuUe_4IEsldRPxZ3NeDl4n1HU2j8Un_cz8da0rVgJw7Vw36"></script></head>
+<body>
+<nav>
+<div class="nav-inner">
+<div class="logo">
+<span class="logo-mark"></span>
+      Townly
+    </div>
+<div class="nav-links">
+<a class="" href="#">Home</a>
+<a class="" href="#">Browse</a>
+<a class="" href="#">Categories</a>
+<a class="" href="#">Resources</a>
+</div>
+<div class="nav-right">
+<span class="nav-icon">🔖</span>
+<span class="nav-icon">🔔</span>
+<div class="profile">
+<div class="img-ph">A</div>
+<div class="profile-text">
+<div class="name">Alex Rivera</div>
+<div class="loc">Austin, TX</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- HERO -->
+<div class="section-white-bg">
+<section class="hero">
+<div class="hero-text">
+<h1 class="">Find <span class="icon-badge">🔍</span> the perfect business near you in minutes.</h1>
+<p class="">Stop searching endlessly and start discovering. Connect with verified local businesses that match your needs, budget, and neighborhood — all in one place.</p>
+<div class="search-bar">
+<input placeholder="Search by business name or category" type="text">
+<button class="">Search</button>
+</div>
+<div class="hero-stats">
+<div class="">12,400+ <span class="">Listings</span></div>
+<div class="">480 <span class="">Cities covered</span></div>
+<div class="">4.8★ <span class="">Avg. rating</span></div>
+</div>
+</div>
+<div class="hero-image">
+<img alt="Vibrant modern neighborhood street" src="https://lh3.googleusercontent.com/aida/AP1WRLvBzOg70DuqS2uhy_PJGx0saBfVZqG2NnrhjxWQevjLF42Zxi7aSEFOOiCxL4k9Wi-H71J2wdj9CeQbpw2rxwAkSEZkLjU7FjJ_hgJLxvpYVLzTs3zluFiUZvdvhFc4aGQe1EMIIddwAcb0ry-xBOtj9lUeUFYuqyunwZ95ZtDQnrS-Ng60eklaNndzec3UB-k0inc1tR83-k1t3Ua3N7qzh0USZI5DL3hYDUsV88CXVuLV6-gW_ZvH3krm">
+</div>
+</section>
+</div>
+<!-- BRAND LOGO CAROUSEL -->
+<div class="brand-section">
+<div class="brand-title">Trusted by industry leaders</div>
+<div class="carousel-container">
+<div class="carousel-track">
+<img alt="Partner Logo" src="https://lh3.googleusercontent.com/aida/AP1WRLsrcuprkpSwDrOYCgMEQ_pjcumd5LgSBFMFh5fCUeSN3jv_wMPL-G-FYW1H3fRYZhDZATqLGffshOrJN-roPlSNExVM1LW_JL56BPD6IqkbeYfpH2uTwx9Ls6Mu-lxgYgEGnaQtOiGqJPiu7p4TZ7PwVInLvm189dRuMhRoUWbNGMWdzMx2kRgy3IPVAyF2YqT3_br-7apHmHFK5th7F-g4o5-MhFeNWsrkwfRrR2XN5AXfTO0f2rplIrFT" style="height: 120px; width: auto; opacity: 1;">
+<img alt="Partner Logo" src="https://lh3.googleusercontent.com/aida/AP1WRLscFnaR6bRIOeQ8309QAob5k2xs1ZEW8nknfaaC8HwjUTLQ0YwS8hOPgtniYYO0ITTB6b6dae1J1KJKmUsCI0EgPuzqkgCdfjO_7_2XGImRQDUrxwlywUg0fKIOkR9gvpmhYnU2U3n4xkZpdTtjlgPMU2LC7hDFNl8zatUFssfBgGhxBZs6H_Cto_DJKiqCYXUrqblcl0NYN_OEXsrqq_WKOTxBgY8agnhbcYMnCF2zcYyWCiQ-UYB6NJM" style="height: 120px; width: auto; opacity: 1;">
+<img alt="Partner Logo" src="https://lh3.googleusercontent.com/aida/AP1WRLtzDmsVmZ7Xq_REpVptwqGScQCnDCMD1xXKUU-UJPDezEC3_cNiyjsDLxLvjVEkz7T9ViWaPRYjwraTQCJsT_r3ehotmoSrqcDOkHQ9_6ZU5gN1N-Y-WKODOcMIKGLM-bAHrso9DMmPESsK_UmHi-oAcNjxtWsq3DINUlimwcWVEXEd6L-xRD8CXfiMxeSKfPFpIKpeaFmDeB2l3M_VGDiN8aRZjNgMhv2clWRra_wq1nuyuJWGZ-1PZmt-" style="height: 120px; width: auto; opacity: 1;">
+<img alt="Partner Logo" src="https://lh3.googleusercontent.com/aida/AP1WRLvlqikRVhVSTjFA48GJnXg1J9B0NDC0ztAm6k_xAled1BoIS3TA0qu7eAWixWro6h7ULjnMRve5mSUaVBIIBW4Is1tIxhl8hskPPd565rMdPuLhaCZHBdFvJVX1q2Ud4SGQRPwGOqiNWn2LbYPk4LpvEYsx-SkJ5TZRGqffU6uyaNZa96ukUqeCFp9GS2DNQitLfThME9NRLFgOoTDFwDKPm4A5wVyQWtF46EeOva1sAg7_fkYRVavEZFLV" style="height: 120px; width: auto; opacity: 1;">
+<img alt="Partner Logo" src="https://lh3.googleusercontent.com/aida/AP1WRLvpYnUV1SDS3fqqTJNmexL6iagSh0eWQrmxsQku4ANPtN98050Lj2zyKk9cvKsF2TUshdW_0BNj2uSak-PTh-PGrc_WqKaTwioH9Sg9n1qDeC-jzl413CK55GJGjfi-uq5V1GxdT6kB6TC3U4RB3DuL4UDvjZuWG_BRt8cZQvnls0JhJqqTywQ4DaLLTEV4XSg1FhgBkzKTHBMb4LiWQxj-MwKEZPE9nEIRWdxJsYDG2gepRMx7tkwt6ss" style="height: 120px; width: auto; opacity: 1;">
+<!-- Duplicate for seamless scroll -->
+<img alt="Partner Logo" src="https://lh3.googleusercontent.com/aida/AP1WRLsrcuprkpSwDrOYCgMEQ_pjcumd5LgSBFMFh5fCUeSN3jv_wMPL-G-FYW1H3fRYZhDZATqLGffshOrJN-roPlSNExVM1LW_JL56BPD6IqkbeYfpH2uTwx9Ls6Mu-lxgYgEGnaQtOiGqJPiu7p4TZ7PwVInLvm189dRuMhRoUWbNGMWdzMx2kRgy3IPVAyF2YqT3_br-7apHmHFK5th7F-g4o5-MhFeNWsrkwfRrR2XN5AXfTO0f2rplIrFT" style="height: 120px; width: auto; opacity: 1;">
+<img alt="Partner Logo" src="https://lh3.googleusercontent.com/aida/AP1WRLscFnaR6bRIOeQ8309QAob5k2xs1ZEW8nknfaaC8HwjUTLQ0YwS8hOPgtniYYO0ITTB6b6dae1J1KJKmUsCI0EgPuzqkgCdfjO_7_2XGImRQDUrxwlywUg0fKIOkR9gvpmhYnU2U3n4xkZpdTtjlgPMU2LC7hDFNl8zatUFssfBgGhxBZs6H_Cto_DJKiqCYXUrqblcl0NYN_OEXsrqq_WKOTxBgY8agnhbcYMnCF2zcYyWCiQ-UYB6NJM" style="height: 120px; width: auto; opacity: 1;">
+<img alt="Partner Logo" src="https://lh3.googleusercontent.com/aida/AP1WRLtzDmsVmZ7Xq_REpVptwqGScQCnDCMD1xXKUU-UJPDezEC3_cNiyjsDLxLvjVEkz7T9ViWaPRYjwraTQCJsT_r3ehotmoSrqcDOkHQ9_6ZU5gN1N-Y-WKODOcMIKGLM-bAHrso9DMmPESsK_UmHi-oAcNjxtWsq3DINUlimwcWVEXEd6L-xRD8CXfiMxeSKfPFpIKpeaFmDeB2l3M_VGDiN8aRZjNgMhv2clWRra_wq1nuyuJWGZ-1PZmt-" style="height: 120px; width: auto; opacity: 1;">
+<img alt="Partner Logo" src="https://lh3.googleusercontent.com/aida/AP1WRLvlqikRVhVSTjFA48GJnXg1J9B0NDC0ztAm6k_xAled1BoIS3TA0qu7eAWixWro6h7ULjnMRve5mSUaVBIIBW4Is1tIxhl8hskPPd565rMdPuLhaCZHBdFvJVX1q2Ud4SGQRPwGOqiNWn2LbYPk4LpvEYsx-SkJ5TZRGqffU6uyaNZa96ukUqeCFp9GS2DNQitLfThME9NRLFgOoTDFwDKPm4A5wVyQWtF46EeOva1sAg7_fkYRVavEZFLV" style="height: 120px; width: auto; opacity: 1;">
+<img alt="Partner Logo" src="https://lh3.googleusercontent.com/aida/AP1WRLvpYnUV1SDS3fqqTJNmexL6iagSh0eWQrmxsQku4ANPtN98050Lj2zyKk9cvKsF2TUshdW_0BNj2uSak-PTh-PGrc_WqKaTwioH9Sg9n1qDeC-jzl413CK55GJGjfi-uq5V1GxdT6kB6TC3U4RB3DuL4UDvjZuWG_BRt8cZQvnls0JhJqqTywQ4DaLLTEV4XSg1FhgBkzKTHBMb4LiWQxj-MwKEZPE9nEIRWdxJsYDG2gepRMx7tkwt6ss" style="height: 120px; width: auto; opacity: 1;">
+</div>
+</div>
+</div>
+<!-- FEATURED LISTINGS -->
+<div class="section-alt-bg">
+<section class="inner-wrap">
+<div class="section-label">
+<div>
+<div class="eyebrow" style="margin-bottom:8px;">Curated for you</div>
+<h2 class="section-title" style="margin-bottom:0;">Featured listings</h2>
+</div>
+<div class="see-all">See all listings →</div>
+</div>
+<div class="card-grid">
+<div class="card">
+<div class="card-img-wrap"><img alt="Marigold Coffee interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiTk9eS8nwVS4mRUWqEGbZ6MPM-d9Eca5MNID-iRUTjuX0PhzvLRmpwtpQOH5I3QjoMfLXKmAo1o6jokwJtAbKbQQM2DryP_PdqF7RizM53BUEEzqRdiVNubiT39iB8BGcRpvWe_bt4XRRgxHSRM7-Ld9a2nmyCueI0FoxJJKuo2xF2B-65NJGU_wqyaMTJwtSSknW8uYIuWJN5G2xtiU-SmwE2RWr4PDenLwlLEfOdKl3dATIoGU5Sg"></div>
+<div class="card-body">
+<div class="card-top">
+<div class="card-name">Marigold Coffee <span class="verified">✔</span></div>
+<div class="rating">4.9 <span class="">(320)</span></div>
+</div>
+<div class="card-handle">@marigoldcoffee</div>
+<div class="category">Café · Downtown District</div>
+<div class="social-row"><span class="dot">f</span><span class="dot">ig</span><span class="dot">tt</span></div>
+<div class="price-row">Avg. visit <span class="amount">$12</span></div>
+<div class="card-actions">
+<span class="icon-btn">♡</span>
+<span class="icon-btn">↗</span>
+<button class="cta-btn">View listing</button>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-img-wrap"><img alt="Bloom &amp; Co. hair salon interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvZeWI_Nud1RsC9q5AbEAER7mc05HJ_w3VL9wMBWwXsMgwLu6bQGyXmYcVY5XGWi5SEoA_aBYl5TbcGO_z07ij_Ddu0kvi5Sb94pXbYNPUlbGfgJucr80ArOC5cRhVjjICuX4G0zePowTbF3I72DQQiBmTKaHHQxJ5RBMKMhMX_5i8kWCsj2eSQk1VMRnK09l95DhO1ouzTYtb7NULcSfYdywXFYKu15mMgRn0kzVhpcJ7_RoaocHTvw"></div>
+<div class="card-body">
+<div class="card-top">
+<div class="card-name">Bloom &amp; Co. <span class="verified">✔</span></div>
+<div class="rating">4.8 <span class="">(210)</span></div>
+</div>
+<div class="card-handle">@bloomandco</div>
+<div class="category">Hair &amp; Beauty · Riverside</div>
+<div class="social-row"><span class="dot">f</span><span class="dot">ig</span><span class="dot">tt</span></div>
+<div class="price-row">Avg. service <span class="amount">$65</span></div>
+<div class="card-actions">
+<span class="icon-btn">♡</span>
+<span class="icon-btn">↗</span>
+<button class="cta-btn">View listing</button>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-img-wrap"><img alt="Chapter One Books interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT4yIr3sXubwwdCIMaIj0zKzXsbJD1-AV9CdU8TI3WOuVo5NSxqzWiQW7oyNii-O5SuKHEPfuzl7i1Lc6nwM66qnB0uHkPkD58CW9s_GoyfD48E6yzb9LShchvSVdSMCPEA62tqzc7O_ge2tEt4SdWr03FFL8tReROUf47-Og-yVPO0QeYhL8x4Y2DkOkaLEBeSQvncEHzbPAl2vTTP-57x5M4c03a6kjUCpyuk-DNlZG1JHp04mkkLg"></div>
+<div class="card-body">
+<div class="card-top">
+<div class="card-name">Chapter One <span class="verified">✔</span></div>
+<div class="rating">4.9 <span class="">(185)</span></div>
+</div>
+<div class="card-handle">@chapteronebooks</div>
+<div class="category">Bookstore · Old Town</div>
+<div class="social-row"><span class="dot">f</span><span class="dot">ig</span><span class="dot">tt</span></div>
+<div class="price-row">Avg. purchase <span class="amount">$22</span></div>
+<div class="card-actions">
+<span class="icon-btn">♡</span>
+<span class="icon-btn">↗</span>
+<button class="cta-btn">View listing</button>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-img-wrap"><img alt="Iron Peak Fitness interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTRQL08tEVjt4W5ZMyudxWknpRKQPaJUsMsNqUNfepG-kZvPgNRe3a_YtV3xqrByhKGL6imhjJP8j8rV6prKX37m15lZ0nhKMH2N1BqcFfLAl36gnpRk8P-nsoGu2wQftAp5aLZfYKuzZ-PYSmoVA4YO6D7ihuq5zO0XAxbGCgs5a6TUl1xU_G3lx59WGfQHWHGqwKVLcTsH6B_2GVVH0m3e06a9U-Cdgj0wyf-QD7pgnqJPDvLajxxQ"></div>
+<div class="card-body">
+<div class="card-top">
+<div class="card-name">Iron Peak <span class="verified">✔</span></div>
+<div class="rating">4.7 <span class="">(275)</span></div>
+</div>
+<div class="card-handle">@ironpeakfit</div>
+<div class="category">Gym &amp; Fitness · Midtown</div>
+<div class="social-row"><span class="dot">f</span><span class="dot">ig</span><span class="dot">tt</span></div>
+<div class="price-row">Membership <span class="amount">$40/mo</span></div>
+<div class="card-actions">
+<span class="icon-btn">♡</span>
+<span class="icon-btn">↗</span>
+<button class="cta-btn">View listing</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- HOW IT WORKS -->
+<div class="section-white-bg">
+<section class="inner-wrap">
+<div class="eyebrow">How it works</div>
+<h2 class="section-title">From searching to showing up, in four simple steps</h2>
+<p class="section-sub">Townly takes the guesswork out of finding local businesses you can actually trust — no more endless tab-switching between maps, reviews, and social media.</p>
+<div class="steps-grid">
+<div class="step-card">
+<img alt="Search app" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQZ-9AOClqsqvQbIEtx20egz5I8dARXuoPRrDZMqKh7_WZKFRyyaQoU1veUuxXXIsc4uDeiV3BTKn0bCrV4hmT20kK6cxKS1Np-BgzdQ1p5El3GKS-ZovipDBDqbm5nObNI_K4aAXH_lCWoWLV1fjVNiHzxSN33-BtASvP9rN7zhjGwUFh9o-g6IQxhUVhCgg7B67MzMUetoeldQrAtJx-Y3PJVYb7KdQgC3ObrBi6e_XWSaBvUamBog">
+<div class="step-card-body">
+<div class="step-num">Step 01</div>
+<h3 class="">Search</h3>
+<p class="">Tell us what you need and where — from coffee shops to contractors.</p>
+</div>
+</div>
+<div class="step-card">
+<img alt="Verified decal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7kS2IV3kAuPtObcclsMJLUwEwLy_I8n_n5YpDV7HPLILJdlR7KFtsuBWTY8kipHx1sZa7cugstQ2Tbw_DyqqNFzOcRKKFL1Uc3e9cvsmrunrxu6pHH14HAGwFBkoFGwRKXZaEM_Z7oAKTm2dLLLERTx5TSp_qPYC7ihFdZFiqzqC1WB27MgpN5duXSB994Hh4tm3e9ZGXCIcYPfLUGZM62JsYiyaD-Yk1AKA0rYTUoVwUHYKZDym9Wg">
+<div class="step-card-body">
+<div class="step-num">Step 02</div>
+<h3 class="">Compare</h3>
+<p class="">See verified ratings, pricing, and availability side by side.</p>
+</div>
+</div>
+<div class="step-card">
+<img alt="Local shop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvc9O-XDIBX8CnrCF7rxd5JtMkaxXDLGaI2OcSY5a28sdADNwa4mJKBOcYFMRvyC0HyEtc6be0Do-6peuOL5ya-TMHwdpfZGGG92a_wTHcxqSxmiH7TnpV4srY2eWCcP4R787FVB6yxm9nRmaYMVW6EGF8tfP-7pItbxu_CYJpUhCgl6O_YeN5xeM9kW0ELl079JOKBOVcZBPMyuQINjq2wU3I8NggYMv3sdeKZyUkuDfedkX_wbSUGQ">
+<div class="step-card-body">
+<div class="step-num">Step 03</div>
+<h3 class="">Connect</h3>
+<p class="">Message the business directly or book instantly, no phone tag.</p>
+</div>
+</div>
+<div class="step-card">
+<img alt="People meeting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFPqXYbwhVJ9xWZCb2wRTXEl7kAZwTne9Pj9IqQu6y3lLpIoZ7M1VJ6Pxuzt6JGfarPOYAcSVuIcmJpJZi39cOu8GVAOQ9lW8_iRetSEMXAjplZ73q5uIT1oySCaUyRolJYCkiVpPQGsinXjbsFQwZUr7nqsEYtaOl5j3A1rpDvWUppXY8z3miBkb1TiilaQkI3F8SFLSZ8pwx3nNv3WrTecY3jYMztW8K5wXS-8R8Lq0cEvq0yiE9Pg">
+<div class="step-card-body">
+<div class="step-num">Step 04</div>
+<h3 class="">Visit</h3>
+<p class="">Show up, get what you came for, and leave a review for the next person.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- BROWSE BY CATEGORY -->
+<div class="section-alt-bg">
+<section class="inner-wrap">
+<div class="eyebrow">Browse by category</div>
+<h2 class="section-title">Whatever you're looking for, it's nearby</h2>
+<p class="section-sub">From your morning coffee run to finding a reliable plumber, Townly organizes local businesses so you never have to guess who's actually good.</p>
+<div class="cat-grid">
+<div class="cat-tile">
+<div class="icon-wrap" style="background: #fff7ed; color: #f97316;"><span class="material-symbols-outlined">restaurant</span></div>
+<div><h4 class="">Cafés &amp; Restaurants</h4><span class="">1,240 listings</span></div>
+</div>
+<div class="cat-tile">
+<div class="icon-wrap" style="background: #fdf2f8; color: #db2777;"><span class="material-symbols-outlined">spa</span></div>
+<div><h4 class="">Beauty &amp; Wellness</h4><span class="">860 listings</span></div>
+</div>
+<div class="cat-tile">
+<div class="icon-wrap" style="background: #eff6ff; color: #2563eb;"><span class="material-symbols-outlined">home_repair_service</span></div>
+<div><h4 class="">Home Services</h4><span class="">2,010 listings</span></div>
+</div>
+<div class="cat-tile">
+<div class="icon-wrap" style="background: #f0fdf4; color: #16a34a;"><span class="material-symbols-outlined">fitness_center</span></div>
+<div><h4 class="">Gyms &amp; Fitness</h4><span class="">540 listings</span></div>
+</div>
+<div class="cat-tile">
+<div class="icon-wrap" style="background: #fefce8; color: #ca8a04;"><span class="material-symbols-outlined">shopping_bag</span></div>
+<div><h4 class="">Shops &amp; Retail</h4><span class="">1,760 listings</span></div>
+</div>
+<div class="cat-tile">
+<div class="icon-wrap" style="background: #f8fafc; color: #475569;"><span class="material-symbols-outlined">work</span></div>
+<div><h4 class="">Professional Services</h4><span class="">930 listings</span></div>
+</div>
+</div>
+</section>
+</div>
+<!-- WHY TOWNLY / STATS -->
+<div class="section-white-bg">
+<section class="inner-wrap">
+<div class="stats-section">
+<img alt="Verified local business window decal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7kS2IV3kAuPtObcclsMJLUwEwLy_I8n_n5YpDV7HPLILJdlR7KFtsuBWTY8kipHx1sZa7cugstQ2Tbw_DyqqNFzOcRKKFL1Uc3e9cvsmrunrxu6pHH14HAGwFBkoFGwRKXZaEM_Z7oAKTm2dLLLERTx5TSp_qPYC7ihFdZFiqzqC1WB27MgpN5duXSB994Hh4tm3e9ZGXCIcYPfLUGZM62JsYiyaD-Yk1AKA0rYTUoVwUHYKZDym9Wg">
+<div>
+<div class="eyebrow">Why Townly</div>
+<h2 class="section-title">Built so trust doesn't take guesswork</h2>
+<p class="section-sub" style="margin-bottom:0;">Every listing on Townly is verified by our team before it goes live, and ratings come only from confirmed visits — not anonymous drive-by reviews.</p>
+<div class="stats-list">
+<div class="stat-block"><div class="num">98%</div><div class="label">Listings verified within 48 hrs</div></div>
+<div class="stat-block"><div class="num">4.8/5</div><div class="label">Average business rating</div></div>
+<div class="stat-block"><div class="num">2.1M</div><div class="label">Searches this year</div></div>
+<div class="stat-block"><div class="num">480</div><div class="label">Cities and growing</div></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- TESTIMONIALS -->
+<div class="section-alt-bg">
+<section class="inner-wrap">
+<div class="eyebrow">Testimonials</div>
+<h2 class="section-title">Trusted by neighbors and business owners alike</h2>
+<p class="section-sub">Real feedback from people who found what they needed, and business owners who found new regulars.</p>
+<div class="testi-grid">
+<div class="testi-card">
+<span class="quote-mark">“</span>
+<p class="">I found my new dentist and my favorite coffee spot on Townly in the same week. Both were exactly as described.</p>
+<div class="testi-person">
+<div class="avatar" style="background: #eaefff; color: #4c86ff;">MG</div>
+<div><div class="pname">Maria Gonzalez</div><div class="prole">Townly user, Austin</div></div>
+</div>
+</div>
+<div class="testi-card">
+<span class="quote-mark">“</span>
+<p class="">Since listing on Townly, walk-ins from people who found us through search have nearly doubled.</p>
+<div class="testi-person">
+<div class="avatar" style="background: #fff4e5; color: #d96f0f;">JO</div>
+<div><div class="pname">James Okafor</div><div class="prole">Owner, Chapter One Books</div></div>
+</div>
+</div>
+<div class="testi-card">
+<span class="quote-mark">“</span>
+<p class="">The verification badge actually means something here. I stopped second-guessing every review I read.</p>
+<div class="testi-person">
+<div class="avatar" style="background: #e3f8e9; color: #146c34;">PS</div>
+<div><div class="pname">Priya Shah</div><div class="prole">Townly user, Austin</div></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- CTA BANNER -->
+<div class="section-white-bg">
+<section class="inner-wrap">
+<div class="cta-banner">
+<div>
+<h2 class="">Own a local business? Get discovered by people already searching for you.</h2>
+<p class="">List your business in under five minutes and start showing up in local search the same day.</p>
+<div class="btn-row">
+<button class="btn-white">List your business</button>
+<button class="btn-outline">Learn more</button>
+</div>
+</div>
+<img alt="Modern shop interior" src="https://lh3.googleusercontent.com/aida/AP1WRLu-Xd_E3Rkb6MZ1oxPIFgUIEKocugJ-xv67PF1mmjuZwHTyOpG40Hxh_B9hzS3SLFNLyubziEg0lYtmf06t_c2DOiE-TKXJSkRFIr3PpVbfAssNioFxOn8pnervCpEfRjAD4tAeSIS7r3DN6GN0zXg2mx5POhz-7NqajpCXElmexjD1mqg0aNlvzr7UaL705RNe61nk7TZCPssBBBBOX6LecW_faUylBMdB6-noGGQzFjmsM02E93LIWG-m" class="">
+</div>
+</section>
+</div>
+<!-- ABOUT -->
+<div class="section-alt-bg">
+<section class="inner-wrap about">
+<div class="about-images">
+<img alt="Neighborhood street" class="tall" src="https://lh3.googleusercontent.com/aida/AP1WRLswagWY-s7zNfiv0NeR43C9mcjlSxwvD6Mtw5xv3KvO4igP7Ehb3-ou7a0QnQTEu5WLIJFtu7ohv950PsrE95GCUtLPwHbicrtGd6Prekd-_EOA3xKxbJXiPWa7ovGbcE-SbCGPv1EgMfZb5Ho0hTbVOwXWmOcPoM5jtEy_UdxbsmjwjjZYXB5Qy0Rz5mEtWDJrDtz1f7-GmqydUKFx5K8wsvwDYmz64Y1Vx7LDjzzTYeHymorgea9uSr0">
+<img alt="Interior shop" class="short" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvc9O-XDIBX8CnrCF7rxd5JtMkaxXDLGaI2OcSY5a28sdADNwa4mJKBOcYFMRvyC0HyEtc6be0Do-6peuOL5ya-TMHwdpfZGGG92a_wTHcxqSxmiH7TnpV4srY2eWCcP4R787FVB6yxm9nRmaYMVW6EGF8tfP-7pItbxu_CYJpUhCgl6O_YeN5xeM9kW0ELl079JOKBOVcZBPMyuQINjq2wU3I8NggYMv3sdeKZyUkuDfedkX_wbSUGQ">
+<img alt="Shop owner" class="short" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc9fdak069mc9gQ0wxYfVLTfZH3qIhEgk6K4S0ZuHLh129PitrP3aP6soMZB6xfPjAjDopZWXQsX6mmxg7PtzXp9DqXOyAlhCDSt9p1xz-sTIqgZ4cTaidz9o8gIpTvbXlmPq9-5Cb7WKxaQzLRg1eNLr7zvvQJvUR6hgNZS2ND20BB42V_GiXnMiEJIXX3Wr9ANhoaNnbGjdMMfwCdelRKxOFVgx1O8QyA7rWdz-A1EIHI47ZcyrzfQ">
+</div>
+<div class="about-text">
+<div class="eyebrow">About us</div>
+<h2 class="">Bridging the Gap Between You and Your Neighborhood</h2>
+<p class="">We believe every neighborhood has businesses worth discovering, and every owner deserves to be found by the people who'd love what they do. For too long, that connection has broken down under endless scrolling, outdated listings, and reviews you can't quite trust.</p>
+<button class="explore-btn">Explore more →</button>
+</div>
+</section>
+</div>
+<!-- NEWSLETTER -->
+<div class="section-white-bg">
+<section class="newsletter">
+<h2 class="">Get new listings in your neighborhood</h2>
+<p class="">One short email a week. No spam, just businesses worth knowing about nearby.</p>
+<div class="search-bar">
+<input placeholder="Enter your email" type="text">
+<button class="">Subscribe</button>
+</div>
+</section>
+</div>
+<!-- FOOTER -->
+<footer>
+<div class="footer-grid">
+<div>
+<div class="logo" style="margin-bottom: 24px;"><span class="logo-mark"></span>Townly</div>
+<p class="" style="color:var(--ink-soft);font-size:14px;line-height:1.7;margin-top:14px;max-width:280px; font-weight: 500;">Helping people find, and businesses get found, one neighborhood at a time.</p>
+</div>
+<div>
+<h5 class="">Product</h5>
+<a class="" href="#">Browse listings</a>
+<a class="" href="#">Categories</a>
+<a class="" href="#">List your business</a>
+</div>
+<div>
+<h5 class="">Company</h5>
+<a class="" href="#">About us</a>
+<a class="" href="#">Careers</a>
+<a class="" href="#">Contact</a>
+</div>
+<div>
+<h5 class="">Resources</h5>
+<a class="" href="#">Help center</a>
+<a class="" href="#">Business guide</a>
+<a class="" href="#">Trust &amp; safety</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span class="">© 2026 Townly. All rights reserved.</span>
+<span class="">Privacy Policy · Terms of Service</span>
+</div>
+</footer>
+
+
+</body></html>
